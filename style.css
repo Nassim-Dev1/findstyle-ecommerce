@@ -4617,3 +4617,15 @@ textarea {
     max-height: 112px;
   }
 }
+
+
+.cart-drawer.is-open~#toastContainer {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 480px) {
+  .cart-drawer.is-open~#toastContainer {
+    display: none;
+  }
+}
