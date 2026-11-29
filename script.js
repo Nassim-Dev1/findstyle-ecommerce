@@ -179,7 +179,7 @@ function toggleWishlist(productId) {
   }
 
   showToast(
-    isNowActive ? "Added to your wishlist!" : "Removed from wishlist",
+    isNowActive ? "Added to your wishlist" : "Removed from wishlist",
     isNowActive ? "success" : "info"
   );
   syncWishlistButtons(productId, isNowActive);
@@ -340,7 +340,7 @@ function addToCart(productId, size, quantity = 1) {
     return;
   }
   renderCartDrawer();
-  showToast("Added to cart!", "success");
+  showToast("Added to cart", "success");
 }
 
 function updateCartQuantity(productId, size, delta) {
@@ -443,10 +443,10 @@ function updateCartShippingBar(total) {
   bar.innerHTML = `
     <p class="cart-shipping-text">
       ${unlocked
-        ? '<span aria-hidden="true">✓</span> You\'ve unlocked <strong>Free Shipping</strong>!'
+        ? '<span aria-hidden="true">✓</span> Free shipping unlocked'
         : total === 0
           ? `Free shipping on orders over <strong>$${FREE_SHIPPING_THRESHOLD}</strong>`
-          : `Add <strong>$${remaining}</strong> more for <strong>Free Shipping</strong>`}
+          : `Add <strong>$${remaining}</strong> more for <strong>Free shipping</strong>`}
     </p>
     <div class="cart-shipping-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Free shipping progress">
       <div class="cart-shipping-fill" style="width: ${pct}%"></div>
@@ -1240,7 +1240,7 @@ function createProductCard(product, wishlistSet, eager = false) {
   const sizes = Array.isArray(product.sizes) ? product.sizes : [];
   const quickSizesHtml = sizes.length
     ? `<div class="quick-add-bar" role="group" aria-label="Quick add size for ${escapeHtml(product.name)}">
-        <span class="quick-add-label">Quick Add:</span>
+        <span class="quick-add-label">Quick add</span>
         <div class="quick-add-sizes">
           ${sizes.map((s) => `<button type="button" class="quick-size-btn" data-id="${escapeHtml(product.id)}" data-size="${escapeHtml(s)}" aria-label="Add ${escapeHtml(product.name)} size ${escapeHtml(s)} to cart">${escapeHtml(s)}</button>`).join("")}
         </div>
@@ -1815,8 +1815,8 @@ if (document.body.classList.contains("page-collections")) {
   copyButtons.forEach((btn) => {
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(window.location.href).then(() => {
-        btn.textContent = "Copied!";
-        showToast("Outfit link copied to clipboard!", "success");
+        btn.textContent = "Copied";
+        showToast("Outfit link copied to clipboard", "success");
         setTimeout(() => {
           btn.textContent = "Copy Link";
         }, 1500);
@@ -2471,7 +2471,7 @@ if (document.body.classList.contains("page-product")) {
       if (!addToCartBtn.dataset.busy) {
         addToCartBtn.dataset.busy = "1";
         const originalText = addToCartBtn.textContent;
-        addToCartBtn.textContent = "Added ✓";
+        addToCartBtn.textContent = "Added";
         addToCartBtn.classList.add("is-added");
         setTimeout(function () {
           addToCartBtn.textContent = originalText;
@@ -2494,7 +2494,7 @@ if (document.body.classList.contains("page-product")) {
           <span class="sticky-buy-title">${escapeHtml(product.name)}</span>
           <span class="sticky-buy-price">$${product.priceNow}</span>
         </div>
-        <button type="button" class="sticky-buy-btn">ADD TO CART</button>
+        <button type="button" class="sticky-buy-btn">Add to cart</button>
       `;
       document.body.appendChild(stickyBar);
 
@@ -2816,7 +2816,7 @@ document.addEventListener("click", function (e) {
       socialLink.dataset.soon.charAt(0).toUpperCase() +
       socialLink.dataset.soon.slice(1);
     showToast(
-      "Our " + platform + " page isn't live yet — stay tuned!",
+      "Our " + platform + " page isn't live yet",
       "info",
       4000
     );

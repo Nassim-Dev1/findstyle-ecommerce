@@ -52,7 +52,7 @@
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-pill: 9999px;
 
@@ -77,9 +77,9 @@
   --color-whatsapp-hover: #116631;
 
   /* Transitions */
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
-  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
@@ -337,7 +337,7 @@ textarea {
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   min-width: 18px;
   height: 18px;
   border-radius: var(--radius-pill);
@@ -345,7 +345,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 0 4px;
-  box-shadow: 0 2px 4px rgba(31, 46, 70, 0.28);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Desktop Navigation */
@@ -365,13 +365,13 @@ textarea {
 .desktop-nav-links a {
   display: inline-flex;
   align-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.7px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-text-muted);
   position: relative;
   padding: 8px 14px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -386,7 +386,7 @@ textarea {
   border-radius: var(--radius-pill);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .desktop-nav-links a:hover {
@@ -399,7 +399,7 @@ textarea {
 
 .desktop-nav-links a.active {
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .desktop-nav-links a.active::after {
@@ -653,10 +653,9 @@ textarea {
   align-items: center;
   gap: 10px;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--color-accent-bright);
   margin-bottom: 12px;
 }
@@ -675,15 +674,15 @@ textarea {
   font-size: clamp(38px, 10vw, 52px);
   font-weight: 500;
   font-style: normal;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   text-shadow: 0 2px 18px rgba(10, 14, 22, 0.35);
 }
 
 .hero-line-accent {
   display: block;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: rgba(248, 247, 244, 0.96);
 }
@@ -703,16 +702,15 @@ textarea {
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 14px 30px;
+  padding: 12px 28px;
   background: var(--color-text-inverse);
   border: 1.5px solid var(--color-text-inverse);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   color: var(--color-text-main);
   font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   touch-action: manipulation;
   transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -722,7 +720,7 @@ textarea {
   border-color: var(--color-accent-bright);
   color: var(--color-text-inverse);
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(14, 18, 26, 0.32);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-dots {
@@ -777,7 +775,7 @@ textarea {
 .collection-header h2 {
   font-family: var(--font-display);
   font-size: clamp(26px, 4vw, 34px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
   margin-bottom: 8px;
   letter-spacing: -0.015em;
@@ -868,11 +866,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-smooth);
-}
-
-.collection-card:hover img {
-  transform: scale(1.04);
+  transition: opacity var(--transition-smooth);
 }
 
 .card-content {
@@ -935,7 +929,7 @@ textarea {
 .card-content h3 {
   font-family: var(--font-display);
   font-size: clamp(20px, 3.5vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
@@ -945,9 +939,8 @@ textarea {
   font-size: 13px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 18px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  margin-bottom: 16px;
+  letter-spacing: 0.01em;
 }
 
 .collection-btn {
@@ -958,11 +951,10 @@ textarea {
   color: #ffffff;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-xs);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), gap var(--transition-fast);
   pointer-events: auto;
 }
@@ -1008,7 +1000,7 @@ textarea {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  opacity: 0.6;
+  color: var(--color-text-muted);
 }
 
 .search-bar input {
@@ -1155,17 +1147,17 @@ textarea {
 
 .category-header h2 {
   font-size: clamp(19px, 3vw, 24px);
-  font-weight: 700;
-  letter-spacing: -0.3px;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--color-text-main);
 }
 
 .view-all {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 6px 14px;
   border: 1px solid var(--color-border-dark);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
@@ -1204,7 +1196,7 @@ textarea {
   background: var(--color-bg-surface);
   border: 1px solid rgba(31, 46, 70, 0.08);
   border-radius: var(--radius-md);
-  padding: 10px 10px 12px;
+  padding: 12px;
   box-shadow: var(--shadow-card);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
   display: flex;
@@ -1248,16 +1240,12 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-smooth);
-}
-
-.product-card:hover .product-img img {
-  transform: scale(1.04);
+  transition: opacity var(--transition-smooth);
 }
 
 .product-card h3 {
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   margin-bottom: 6px;
   color: var(--color-text-main);
@@ -1280,7 +1268,7 @@ textarea {
 }
 
 .price {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
@@ -1346,7 +1334,6 @@ textarea {
 }
 
 .wishlist-btn:hover {
-  transform: scale(1.08);
   background: #ffffff;
 }
 
@@ -1363,11 +1350,11 @@ textarea {
   }
 
   45% {
-    transform: scale(1.28);
+    transform: scale(1.12);
   }
 
   100% {
-    transform: scale(1.05);
+    transform: scale(1);
   }
 }
 
@@ -1511,7 +1498,7 @@ textarea {
 .shop-title {
   font-family: var(--font-display);
   font-size: clamp(26px, 4vw, 38px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--color-text-main);
   padding: 0 clamp(16px, 4vw, 32px);
@@ -1625,8 +1612,8 @@ textarea {
 }
 
 .outfit-card .card-header h3 {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   color: var(--color-text-main);
   margin: 0 auto 0 8px;
 }
@@ -1660,12 +1647,11 @@ textarea {
 }
 
 .outfit-style-tag {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
   margin-right: 6px;
   flex-shrink: 0;
 }
@@ -1745,11 +1731,7 @@ textarea {
   padding: 12px 16px 8px;
   background: var(--color-bg-surface);
   cursor: pointer;
-  transition: transform var(--transition-smooth);
-}
-
-.outfit-card:hover .outfit-img {
-  transform: scale(1.025);
+  transition: opacity var(--transition-smooth);
 }
 
 .order-btn {
@@ -1760,9 +1742,9 @@ textarea {
   padding: 12px 20px;
   background: var(--color-primary);
   color: var(--color-text-inverse);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
@@ -1824,8 +1806,8 @@ textarea {
 }
 
 .outfit-panal-header h3 {
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 600;
   color: var(--color-text-main);
 }
 
@@ -2023,7 +2005,7 @@ textarea {
 .product-info h1 {
   font-family: var(--font-display);
   font-size: clamp(26px, 4vw, 34px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-main);
   letter-spacing: -0.015em;
   line-height: 1.18;
@@ -2040,7 +2022,7 @@ textarea {
 
 .price-now {
   font-size: clamp(22px, 3.5vw, 28px);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -2155,17 +2137,17 @@ textarea {
   padding: 16px 24px;
   background: var(--color-primary);
   color: var(--color-text-inverse);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-sm);
   transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .addCart-btn:hover {
   background: var(--color-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(31, 46, 70, 0.28);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
 }
 
 .show-cart {
@@ -2198,7 +2180,7 @@ textarea {
 .related-products h2 {
   font-family: var(--font-display);
   font-size: clamp(21px, 3vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: 20px;
 }
@@ -2435,7 +2417,7 @@ textarea {
   background: #000;
   border-radius: var(--radius-pill);
   z-index: 20;
-  transition: width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
 
 .iphone-container.is-pulsing .dynamic-island {
@@ -2475,11 +2457,10 @@ textarea {
 /* FindStyle Club eyebrow label */
 .community-eyebrow {
   display: block;
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--color-accent);
   margin-bottom: 8px;
 }
@@ -2497,7 +2478,7 @@ textarea {
   font-family: var(--font-display);
   margin-bottom: 10px;
   font-size: clamp(22px, 3.5vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -2525,17 +2506,17 @@ textarea {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  box-shadow: 0 8px 16px rgba(31, 46, 70, 0.24);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-sm);
   touch-action: manipulation;
   color: #ffffff;
   transform: translate3d(var(--mag-x), var(--mag-y), 0) scale(var(--btn-scale));
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition-fast);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .social-btn:hover {
-  --btn-scale: 1.06;
-  box-shadow: 0 12px 22px rgba(31, 46, 70, 0.34);
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-lg);
 }
 
 .social-btn:active {
@@ -2640,7 +2621,6 @@ textarea {
 .feature-card:hover .feature-icon {
   background: var(--color-primary);
   color: #ffffff;
-  transform: scale(1.06);
 }
 
 .feature-card img,
@@ -2652,7 +2632,7 @@ textarea {
 
 .feature-card h3 {
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 3px;
   color: var(--color-text-main);
 }
@@ -2695,11 +2675,10 @@ textarea {
 
 .newsletter-eyebrow {
   display: block;
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--color-accent-bright);
   margin-bottom: 8px;
 }
@@ -2707,7 +2686,7 @@ textarea {
 .newsletter h2 {
   font-family: var(--font-display);
   font-size: clamp(22px, 3.5vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-inverse);
   text-wrap: balance;
   margin-bottom: 18px;
@@ -2776,9 +2755,9 @@ textarea {
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   border-radius: var(--radius-sm);
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
   touch-action: manipulation;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
@@ -2827,8 +2806,8 @@ textarea {
 
 .footer-col h3 {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   margin-bottom: 16px;
   color: rgba(255, 255, 255, 0.95);
 }
@@ -3119,12 +3098,12 @@ textarea {
   padding: 14px;
   background: var(--color-whatsapp);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   border-radius: var(--radius-sm);
   text-align: center;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-  transition: background var(--transition-fast), transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-checkout:hover {
@@ -3713,12 +3692,11 @@ textarea {
   color: var(--color-text-inverse);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-browse-shop:hover,
@@ -3729,42 +3707,20 @@ textarea {
   outline-offset: 2px;
 }
 
-/* ── Add-to-cart satisfaction animation ──────────────────────────────────── */
-@keyframes addedPulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(201, 154, 46, 0.5);
-  }
-
-  40% {
-    transform: scale(1.04);
-    box-shadow: 0 0 0 10px rgba(201, 154, 46, 0);
-  }
-
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(201, 154, 46, 0);
-  }
-}
-
+/* ── Add-to-cart satisfaction feedback ───────────────────────────────────── */
 #addToCartBtn.is-added {
   background: var(--color-accent) !important;
   color: #111 !important;
-  animation: addedPulse 0.55s ease-out forwards;
 }
 
-/* ── Cart icon bounce ────────────────────────────────────────────────────── */
+/* ── Cart icon feedback ──────────────────────────────────────────────────── */
 @keyframes cartBounce {
   0% {
     transform: scale(1);
   }
 
-  30% {
-    transform: scale(1.35) rotate(-8deg);
-  }
-
-  60% {
-    transform: scale(0.92) rotate(4deg);
+  45% {
+    transform: scale(1.12);
   }
 
   100% {
@@ -3773,7 +3729,7 @@ textarea {
 }
 
 .cart-bounce {
-  animation: cartBounce 0.45s cubic-bezier(.36, .07, .19, .97) forwards !important;
+  animation: cartBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
 /* ── Product scroll arrow buttons & horizontal edge fades ────────────────── */
@@ -3843,7 +3799,6 @@ textarea {
     background: var(--color-primary);
     color: var(--color-text-inverse);
     opacity: 1;
-    transform: translateY(-50%) scale(1.08);
   }
 
   .scroll-arrow:focus-visible {
@@ -3941,10 +3896,9 @@ textarea {
 
 .cart-upsells-title {
   margin: 0;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--color-primary);
 }
 
@@ -4159,10 +4113,9 @@ textarea {
 }
 
 .quick-add-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--color-primary);
   line-height: 1;
 }
@@ -4328,11 +4281,11 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Editorial Rating Pill ───────────────────────────────────────────────── */
+/* ── Editorial Rating Tag ────────────────────────────────────────────────── */
 .product-card .rating {
   background: rgba(201, 154, 46, 0.12);
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-weight: 600;
   color: var(--color-text-main);
   font-variant-numeric: tabular-nums;
@@ -4347,11 +4300,10 @@ textarea {
   padding: 4px 8px;
   background: rgba(31, 46, 70, 0.9);
   color: var(--color-text-inverse);
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   pointer-events: none;
 }
 
@@ -4486,7 +4438,7 @@ textarea {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  background: var(--color-accent);
   transform-origin: left center;
   transform: scaleX(0);
   z-index: 250;
@@ -4524,12 +4476,12 @@ textarea {
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   background: rgba(201, 154, 46, 0.16);
   color: var(--color-primary);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
 
