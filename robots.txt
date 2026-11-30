@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nassim-dev1.github.io/findstyle-ecommerce/sitemap.xml
+Sitemap: https://findstyle.pages.dev/sitemap.xml
+LLMs: https://findstyle.pages.dev/llms.txt

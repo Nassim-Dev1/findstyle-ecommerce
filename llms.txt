@@ -1,0 +1,38 @@
+# FindStyle
+
+> FindStyle is a curated menswear e-commerce store based in Algeria, offering premium denim, tailored pants, jackets, shirts, casual essentials, and complete styled outfits. Orders are placed instantly via WhatsApp.
+
+## Site Overview
+
+- **Name:** FindStyle
+- **Category:** Menswear / Fashion E-Commerce
+- **Language:** English
+- **Region:** Algeria
+- **Contact:** https://wa.me/213559959122
+
+## Pages
+
+- [Home](https://findstyle.pages.dev/) — Hero, bestsellers, collection overview, community
+- [Shop](https://findstyle.pages.dev/shop.html) — Full product catalog with filters and search
+- [Collections](https://findstyle.pages.dev/collections.html) — Curated Classic and Casual outfit looks
+- [Product Detail](https://findstyle.pages.dev/product.html) — Individual product with gallery, sizing, and ordering
+
+## Products
+
+FindStyle sells men's clothing and footwear across the following categories:
+- Jeans & Denim
+- Tailored Pants
+- Jackets
+- Shirts
+- T-Shirts
+- Shoes / Footwear
+
+## Ordering
+
+All orders are placed directly via WhatsApp at +213559959122. The site shows a full cart summary before redirecting the user to WhatsApp with a pre-filled order message.
+
+## Technical
+
+- Static HTML/CSS/JS site deployed on Cloudflare Pages
+- Sitemap: https://findstyle.pages.dev/sitemap.xml
+- Robots: https://findstyle.pages.dev/robots.txt
