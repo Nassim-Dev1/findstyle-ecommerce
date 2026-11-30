@@ -515,6 +515,32 @@ function updateCartUpsells(cart) {
   `;
 }
 
+let lastCartTotal = 0;
+
+function animateCartTotal(el, targetTotal, shouldAnimate) {
+  if (!el) return;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!shouldAnimate || prefersReducedMotion || typeof gsap === "undefined" || lastCartTotal === targetTotal) {
+    el.textContent = `$${targetTotal}`;
+    lastCartTotal = targetTotal;
+    return;
+  }
+
+  const proxy = { val: lastCartTotal };
+  lastCartTotal = targetTotal;
+  gsap.to(proxy, {
+    val: targetTotal,
+    duration: 0.45,
+    ease: "power2.out",
+    onUpdate: function () {
+      el.textContent = `$${Math.round(proxy.val)}`;
+    },
+    onComplete: function () {
+      el.textContent = `$${targetTotal}`;
+    }
+  });
+}
+
 function renderCartDrawer() {
   const cart = getCart();
   const cartItemsEl = document.getElementById("cartItems");
@@ -593,7 +619,8 @@ function renderCartDrawer() {
 
   updateCartShippingBar(total);
   updateCartUpsells(cart);
-  cartTotalEl.textContent = `$${total}`;
+  const isDrawerOpen = Boolean(cartDrawer && cartDrawer.classList.contains("is-open"));
+  animateCartTotal(cartTotalEl, total, isDrawerOpen);
 
   if (clearCartBtn) {
     clearCartBtn.hidden = false;
@@ -966,7 +993,8 @@ initWishlistButtons();
   if (!targets.length) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  const hasGsapScroll = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+  if (prefersReducedMotion || hasGsapScroll || !("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("is-visible"));
     return;
   }
@@ -1083,6 +1111,27 @@ function openCart() {
   renderCartDrawer();
   cartDrawer.classList.add("is-open");
   cartOverlay.classList.add("is-visible");
+  if (window.__findstyleLenis) window.__findstyleLenis.stop();
+  if (
+    typeof gsap !== "undefined" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const items = cartDrawer.querySelectorAll(".cart-item");
+    if (items.length > 0) {
+      gsap.fromTo(
+        items,
+        { opacity: 0, x: 18 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.36,
+          stagger: 0.045,
+          ease: "power3.out",
+          clearProps: "transform,opacity"
+        }
+      );
+    }
+  }
   if (cartBtn) cartBtn.setAttribute("aria-expanded", "true");
   if (cartDrawerClose) {
     cartDrawerClose.focus();
@@ -1096,6 +1145,7 @@ function closeCart() {
   const wasOpen = cartDrawer && cartDrawer.classList.contains("is-open");
   if (cartDrawer) cartDrawer.classList.remove("is-open");
   if (cartOverlay) cartOverlay.classList.remove("is-visible");
+  if (window.__findstyleLenis) window.__findstyleLenis.start();
   if (cartBtn) cartBtn.setAttribute("aria-expanded", "false");
   if (wasOpen) {
     const target = lastFocusedBeforeCart && typeof lastFocusedBeforeCart.focus === "function"
@@ -2393,11 +2443,33 @@ if (document.body.classList.contains("page-product")) {
     let currentImage = 0;
 
     function goToImage(index) {
+      const changed = index !== currentImage;
       currentImage = index;
       galleryTrack.style.transform = `translateX(-${index * 100}%)`;
       galleryDots.forEach((dot, i) => {
         dot.classList.toggle("is-active", i === index);
       });
+      if (
+        changed &&
+        typeof gsap !== "undefined" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const slides = galleryTrack.querySelectorAll(".gallery-slide img");
+        const activeImg = slides[index];
+        if (activeImg) {
+          gsap.fromTo(
+            activeImg,
+            { opacity: 0.78, scale: 1.03 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              ease: "power2.out",
+              clearProps: "transform,opacity"
+            }
+          );
+        }
+      }
     }
 
     galleryDots.forEach((dot) => {
@@ -2684,6 +2756,9 @@ if (document.body.classList.contains("page-shop")) {
         shopFrag.appendChild(createProductCard(product, wishlistSet, idx < 4));
       });
       shopGrid.appendChild(shopFrag);
+      if (typeof window.animateShopGridCards === "function") {
+        window.animateShopGridCards();
+      }
     }
 
     if (shopTitle) {
@@ -2937,7 +3012,11 @@ function triggerCartFlyAnimation(originEl) {
   toggleVisibility();
 
   btn.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.__findstyleLenis) {
+      window.__findstyleLenis.scrollTo(0, { duration: 1.1 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   });
 })();
 
@@ -2961,3 +3040,353 @@ document.addEventListener("keydown", function (e) {
     visibleInput.focus();
   }
 });
+
+// ==========================================================================
+// 12. STAGE 12: GSAP LUXURY MOTION ENGINE
+// ==========================================================================
+
+(function initGsapLuxuryMotion() {
+  if (typeof gsap === "undefined") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const hasScrollTrigger = typeof ScrollTrigger !== "undefined";
+  if (hasScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // ── 0. Lenis Smooth Scroll (synced with GSAP Ticker & ScrollTrigger) ──
+  if (typeof Lenis !== "undefined") {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5
+    });
+    window.__findstyleLenis = lenis;
+
+    if (hasScrollTrigger) {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // ── 1. Hero Editorial Word-Split & Entrance Timeline ───────────────────
+  const hero = document.querySelector(".hero");
+  const heroTitle = document.querySelector(".hero-content h1");
+
+  if (hero && heroTitle) {
+    const splitNodeWords = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.textContent;
+        if (!text || !text.trim()) return;
+        const frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const wrap = document.createElement("span");
+            wrap.className = "gsap-word-wrap";
+            const inner = document.createElement("span");
+            inner.className = "gsap-word";
+            inner.textContent = part;
+            wrap.appendChild(inner);
+            frag.appendChild(wrap);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        Array.from(node.childNodes).forEach(splitNodeWords);
+      }
+    };
+
+    splitNodeWords(heroTitle);
+
+    const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+    const eyebrow = hero.querySelector(".hero-eyebrow");
+    const words = heroTitle.querySelectorAll(".gsap-word");
+    const subtitle = hero.querySelector(".hero-content p");
+    const cta = hero.querySelector(".hero-btn");
+
+    if (eyebrow) {
+      heroTl.from(eyebrow, {
+        y: 14,
+        opacity: 0,
+        duration: 0.65,
+        clearProps: "transform,opacity"
+      });
+    }
+    if (words.length) {
+      heroTl.from(
+        words,
+        {
+          yPercent: 115,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.065,
+          clearProps: "transform,opacity"
+        },
+        eyebrow ? "-=0.4" : 0
+      );
+    }
+    if (subtitle) {
+      heroTl.from(
+        subtitle,
+        {
+          y: 18,
+          opacity: 0,
+          duration: 0.7,
+          clearProps: "transform,opacity"
+        },
+        "-=0.5"
+      );
+    }
+    if (cta) {
+      heroTl.from(
+        cta,
+        {
+          y: 16,
+          opacity: 0,
+          duration: 0.65,
+          clearProps: "transform,opacity"
+        },
+        "-=0.5"
+      );
+    }
+
+    // ── 2. Hero Background Parallax ────────────────────────────────────────
+    if (hasScrollTrigger) {
+      const heroSlides = hero.querySelectorAll(".hero-slide");
+      if (heroSlides.length) {
+        gsap.fromTo(
+          heroSlides,
+          { scale: 1.04, yPercent: 0 },
+          {
+            scale: 1.09,
+            yPercent: 10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8
+            }
+          }
+        );
+      }
+    }
+  }
+
+  // ── 3. Subpage Hero / PDP Entrances ────────────────────────────────────
+  const subpageHero = document.querySelector(".shop-hero, .collections-hero");
+  if (subpageHero) {
+    gsap.from(subpageHero.children, {
+      y: 18,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: "power3.out",
+      clearProps: "transform,opacity"
+    });
+  }
+
+  const pdpGrid = document.querySelector(".pdp-grid");
+  if (pdpGrid) {
+    gsap.from(".pdp-gallery, .pdp-info", {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.12,
+      ease: "power3.out",
+      clearProps: "transform,opacity"
+    });
+  }
+
+  // ── 4. Shop Grid Staggered Entrance (initial & after filter/sort) ───────
+  window.animateShopGridCards = function animateShopGridCards() {
+    const cards = document.querySelectorAll("#shopGrid .product-card");
+    if (!cards.length) return;
+    gsap.killTweensOf(cards);
+    gsap.fromTo(
+      cards,
+      { y: 22, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.55,
+        stagger: { amount: 0.35, from: "start" },
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      }
+    );
+  };
+
+  if (document.getElementById("shopGrid")) {
+    window.animateShopGridCards();
+  }
+
+  // ── 5. Scroll-Triggered Luxury Section & Card Reveals ──────────────────
+  if (hasScrollTrigger) {
+    const scrollOnce = (triggerEl) => ({
+      trigger: triggerEl,
+      start: "top 92%",
+      once: true
+    });
+
+    const collectionHeader = document.querySelector(".collection-header");
+    if (collectionHeader) {
+      gsap.from(collectionHeader.children, {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.06,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: scrollOnce(collectionHeader)
+      });
+    }
+
+    const collectionCards = document.querySelectorAll(".collection-card--reveal");
+    if (collectionCards.length) {
+      gsap.from(collectionCards, {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: scrollOnce(collectionCards[0].parentElement || collectionCards[0])
+      });
+
+      collectionCards.forEach((card) => {
+        const img = card.querySelector("img");
+        if (img) {
+          gsap.from(img, {
+            scale: 1.04,
+            duration: 0.95,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: scrollOnce(card)
+          });
+        }
+      });
+    }
+
+    document.querySelectorAll(".category-row").forEach((row) => {
+      const header = row.querySelector(".category-header");
+      const cards = row.querySelectorAll(".product-card");
+      if (header) {
+        gsap.from(header, {
+          y: 14,
+          opacity: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: scrollOnce(row)
+        });
+      }
+      if (cards.length) {
+        gsap.from(cards, {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: scrollOnce(row)
+        });
+      }
+    });
+
+    document.querySelectorAll(".outfit-grid, .related-grid").forEach((grid) => {
+      const cards = grid.querySelectorAll(".outfit-card, .product-card");
+      if (cards.length) {
+        gsap.from(cards, {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: scrollOnce(grid)
+        });
+      }
+    });
+
+    const featuresBar = document.querySelector(".featurs");
+    if (featuresBar) {
+      const featureCards = featuresBar.querySelectorAll(".feature-card");
+      if (featureCards.length) {
+        gsap.from(featureCards, {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: scrollOnce(featuresBar)
+        });
+      }
+    }
+
+    const community = document.querySelector(".desktop-community");
+    if (community) {
+      gsap.from(community, {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: scrollOnce(community)
+      });
+    }
+
+    const footer = document.querySelector(".site-footer");
+    if (footer) {
+      gsap.from(footer, {
+        opacity: 0,
+        y: 10,
+        duration: 0.4,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: scrollOnce(footer)
+      });
+    }
+
+    ScrollTrigger.refresh();
+  }
+
+  // ── 6. Magnetic Cursor on Primary CTAs (Desktop Fine Pointer) ─────────
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const magneticTargets = document.querySelectorAll(
+      ".hero-btn, .btn-checkout, #addToCartBtn"
+    );
+
+    magneticTargets.forEach((btn) => {
+      const xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3.out" });
+      const yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
+
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        xTo(relX * 12);
+        yTo(relY * 8);
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        gsap.to(btn, {
+          x: 0,
+          y: 0,
+          duration: 0.4,
+          ease: "power3.out",
+          clearProps: "transform"
+        });
+      });
+    });
+  }
+})();

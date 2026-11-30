@@ -866,7 +866,11 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity var(--transition-smooth);
+  transition: transform var(--transition-smooth);
+}
+
+.collection-card:hover img {
+  transform: scale(1.04);
 }
 
 .card-content {
@@ -1240,7 +1244,11 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity var(--transition-smooth);
+  transition: transform var(--transition-smooth);
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.04);
 }
 
 .product-card h3 {
@@ -1334,6 +1342,7 @@ textarea {
 }
 
 .wishlist-btn:hover {
+  transform: scale(1.08);
   background: #ffffff;
 }
 
@@ -1350,11 +1359,11 @@ textarea {
   }
 
   45% {
-    transform: scale(1.12);
+    transform: scale(1.28);
   }
 
   100% {
-    transform: scale(1);
+    transform: scale(1.05);
   }
 }
 
@@ -1731,7 +1740,11 @@ textarea {
   padding: 12px 16px 8px;
   background: var(--color-bg-surface);
   cursor: pointer;
-  transition: opacity var(--transition-smooth);
+  transition: transform var(--transition-smooth);
+}
+
+.outfit-card:hover .outfit-img {
+  transform: scale(1.025);
 }
 
 .order-btn {
@@ -2417,7 +2430,7 @@ textarea {
   background: #000;
   border-radius: var(--radius-pill);
   z-index: 20;
-  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  transition: width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
 }
 
 .iphone-container.is-pulsing .dynamic-island {
@@ -2515,6 +2528,7 @@ textarea {
 }
 
 .social-btn:hover {
+  --btn-scale: 1.06;
   background: var(--color-primary-hover);
   box-shadow: var(--shadow-lg);
 }
@@ -2621,6 +2635,7 @@ textarea {
 .feature-card:hover .feature-icon {
   background: var(--color-primary);
   color: #ffffff;
+  transform: scale(1.06);
 }
 
 .feature-card img,
@@ -3707,20 +3722,42 @@ textarea {
   outline-offset: 2px;
 }
 
-/* ── Add-to-cart satisfaction feedback ───────────────────────────────────── */
+/* ── Add-to-cart satisfaction animation ──────────────────────────────────── */
+@keyframes addedPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(201, 154, 46, 0.5);
+  }
+
+  40% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 10px rgba(201, 154, 46, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(201, 154, 46, 0);
+  }
+}
+
 #addToCartBtn.is-added {
   background: var(--color-accent) !important;
   color: #111 !important;
+  animation: addedPulse 0.55s ease-out forwards;
 }
 
-/* ── Cart icon feedback ──────────────────────────────────────────────────── */
+/* ── Cart icon bounce ────────────────────────────────────────────────────── */
 @keyframes cartBounce {
   0% {
     transform: scale(1);
   }
 
-  45% {
-    transform: scale(1.12);
+  30% {
+    transform: scale(1.35) rotate(-8deg);
+  }
+
+  60% {
+    transform: scale(0.92) rotate(4deg);
   }
 
   100% {
@@ -3729,7 +3766,7 @@ textarea {
 }
 
 .cart-bounce {
-  animation: cartBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: cartBounce 0.45s cubic-bezier(.36, .07, .19, .97) forwards !important;
 }
 
 /* ── Product scroll arrow buttons & horizontal edge fades ────────────────── */
@@ -3799,6 +3836,7 @@ textarea {
     background: var(--color-primary);
     color: var(--color-text-inverse);
     opacity: 1;
+    transform: translateY(-50%) scale(1.08);
   }
 
   .scroll-arrow:focus-visible {
@@ -4579,5 +4617,48 @@ textarea {
 @media (max-width: 480px) {
   .cart-drawer.is-open~#toastContainer {
     display: none;
+  }
+}
+
+/* ── GSAP Luxury Motion Support ──────────────────────────────────────────── */
+.gsap-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.gsap-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-slide {
+  will-change: transform;
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-word-wrap {
+    overflow: visible;
+  }
+
+  .gsap-word,
+  .hero-slide {
+    will-change: auto;
   }
 }
