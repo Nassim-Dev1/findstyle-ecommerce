@@ -597,7 +597,7 @@ textarea {
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
-  height: 100dvh;
+  height: 100svh;
   min-height: 540px;
   max-height: 920px;
   overflow: hidden;
